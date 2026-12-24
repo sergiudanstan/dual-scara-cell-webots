@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+### Changed
+- Clarified the educational simulation scope, demo viewer dependency, and limits of offline model checks. No change to virtual motion, PLC examples, or generated assets.
+- Retained the upstream Webots R2025a Apache 2.0 license notice separately from the project MIT license.
+
 ## [0.1.0] - 2026-11-26
 
 First tagged release. The project is a packing cell with two Epson SCARA T6-602S robots in
@@ -23,5 +29,6 @@ GitHub Pages.
   provenance; Dependabot for actions.
 - `SECURITY.md`, `CONTRIBUTING.md` and this changelog.
 
-[Unreleased]: https://github.com/sergiudanstan/dual-scara-cell-webots/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/sergiudanstan/dual-scara-cell-webots/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/sergiudanstan/dual-scara-cell-webots/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sergiudanstan/dual-scara-cell-webots/releases/tag/v0.1.0
