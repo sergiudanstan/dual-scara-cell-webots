@@ -1,18 +1,25 @@
-# Două SCARA Epson T6 — celulă Webots R2025a
+# Două SCARA Epson T6 — simulare educațională în Webots
 
-Celulă de ambalare cu două roboți **Epson SCARA T6-602S**. Un conveior aduce piese rotunde la un singur punct de preluare. Cei doi roboți se alternează la preluare și umplu fiecare câte o tavă cu 6 alveole. Tava plină iese spre nord, prin gard. Modelul pornește de la structura unei celule de paletizare (PLC, senzori, gard, scanner, opriri), dar brațul de paletizare cu 6 axe este înlocuit de două SCARA.
+Model virtual al unei celule de ambalare cu două brațe SCARA, transportor comun și tăvi de sortare. Proiectul demonstrează coordonarea roboților și vizualizarea unei secvențe industriale într-un simulator Webots R2025a.
 
-Epson și T6-602S sunt mărci ale proprietarilor lor. Geometria este modelul Webots R2025a `ScaraT6`, licență Apache 2.0, cu limitele J1/J2 din fișa tehnică (±132° / ±150°). Nu este un produs Epson.
+**[Deschide animația 3D în browser](https://sergiudanstan.github.io/dual-scara-cell-webots/dual_scara.html)**
+
+![Previzualizare animație](site/dual_scara.jpg)
+
+**Stadiu:** exemplu educațional și model de simulare. Nu este un controler pentru roboți/PLC fizici, nu este un produs Epson și nu reprezintă o validare a siguranței funcționale, a distanțelor de protecție, a opririlor sau a conformității unei instalații. Comportamentele de siguranță descrise mai jos există numai în model; nu se utilizează la operarea sau punerea în funcțiune a echipamentelor.
 
 ## Demo
 
-Animația 3D în browser (orbită, panoramare, zoom, bară de redare):
+Animația 3D este o înregistrare Webots existentă, cu orbită, panoramare, zoom și bară de redare. Viewer-ul folosește WebotsView R2025a de la Cyberbotics și are nevoie de acces la această resursă externă; nu este un simulator complet în browser. Pentru reproducerea integrală a modelului este necesar Webots.
 
-https://sergiudanstan.github.io/dual-scara-cell-webots/dual_scara.html
+## Conținutul proiectului
 
-Se reînregistrează din lumea curentă cu `tools/build_site.sh` (fereastra 2–90 s, 25 fps). Publicarea paginii este `git subtree push --prefix site origin gh-pages`.
+- Lume Webots cu două brațe virtuale și flux de ambalare.
+- Controloare Python pentru modelul virtual și testare de coordonare.
+- Animație HTML5 în folderul `site/`.
+- Teste offline pentru modelul matematic, dispecerizare și generarea lumii.
 
-## Pornire
+## Pornire în simulator (nu echipamente fizice)
 
 ```
 webots worlds/dual_scara_cell.wbt
@@ -26,7 +33,7 @@ Ca să refaci lumea după o modificare de layout:
 python3 tools/gen_world.py
 ```
 
-## Ciclu
+## Ciclu simulat
 
 1. Banda merge spre nord cu 0,22 m/s. **B1** vede piesa de la opritor. **B5** vede coada plină și oprește alimentarea.
 2. PLC-ul dă coloana de preluare robotului care a așezat mai puține piese. Celălalt poate să lucreze doar pe jumătatea lui.
@@ -34,7 +41,9 @@ python3 tools/gen_world.py
 4. Piesa ajunge într-o alveolă. După 6 piese, tava iese pe banda de nord, iar o tavă goală vine din magazie.
 5. În afara celulei tava este golită (piesele se întorc în alimentator) și revine în magazie.
 
-## Siguranță
+## Evenimente de siguranță simulate
+
+Tabelul păstrează descrierea modelului; valorile și comportamentele nu sunt specificații de siguranță validate.
 
 | Dispozitiv | Efect |
 |---|---|
@@ -44,7 +53,7 @@ python3 tools/gen_world.py
 | Scanner de zonă la ieșirea tavilor (nord) | Câmp de avertizare 1,4 m: viteză 40 %. Câmp de protecție 0,75 m: oprire de categoria 2, repornire automată la 1,5 s după eliberare. |
 | Lampă de semnalizare | Verde = automat, galben = avertizare sau oprire de ciclu, roșu intermitent = defect. |
 
-## Taste
+## Taste în Webots
 
 Click în vederea 3D, apoi:
 
@@ -58,7 +67,9 @@ Click în vederea 3D, apoi:
 
 Aceleași litere se pot scrie în câmpul `customData` al robotului `cell PLC`.
 
-## Verificări
+## Verificări offline și opționale
+
+Evaluare locală (decembrie 2026): 6/6 teste offline au trecut; toate cele 12 surse Python au fost analizate sintactic fără executarea controllerelor. Generatorul a reprodus exact lumea versionată. Testul Webots complet nu a fost rulat în această evaluare.
 
 ```
 python3 -m pytest -q tests        # or: python3 tests/test_cell.py
@@ -90,4 +101,6 @@ PLC-ul și roboții schimbă JSON prin Emitter/Receiver, canalele 1–2 pentru A
 
 ## Versiuni și licență
 
-Licență MIT ([LICENSE](LICENSE)). Modificările sunt în [CHANGELOG.md](CHANGELOG.md); contribuții în [CONTRIBUTING.md](CONTRIBUTING.md); vulnerabilități în [SECURITY.md](SECURITY.md).
+Codul propriu păstrează licența MIT ([LICENSE](LICENSE)). Geometria și fișierul PROTO derivat de la Cyberbotics Webots R2025a `ScaraT6` păstrează licența Apache 2.0 ([text upstream reținut](licenses/Webots-R2025a-Apache-2.0.txt)). Sursa și modificările sunt indicate în [protos/ScaraT6Cell.proto](protos/ScaraT6Cell.proto); vezi și [sursa Webots R2025a](https://github.com/cyberbotics/webots/tree/R2025a/projects/robots/epson/scara_t6). Epson și T6-602S sunt mărci ale proprietarilor lor. Nicio licență sau atribuire nu se extinde la materiale terțe în afara termenilor proprii.
+
+Modificările sunt în [CHANGELOG.md](CHANGELOG.md); contribuții în [CONTRIBUTING.md](CONTRIBUTING.md); vulnerabilități în [SECURITY.md](SECURITY.md).
